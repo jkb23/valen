@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prekvapenie pre moju Valentínku ❤️</title>
+    <style>
+        :root {
+            --primary-red: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--soft-pink);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px var(--shadow);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        .photo-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--primary-red);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        #mainImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: rotate(270deg);
+        }
+
+        h1 {
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 80px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background-color: #43aa8b;
+            color: white;
+            z-index: 100;
+        }
+
+        #noBtn {
+            background-color: var(--primary-red);
+            color: white;
+            position: relative;
+        }
+
+        .heart {
+            position: fixed;
+            top: -5vh;
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .success-content {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="card">
+    <div id="quiz">
+        <div class="photo-container">
+            <img id="mainImage" src="photo.jpg" alt="Naša fotka">
+        </div>
+        <h1 id="question">Budeš mojou Valentínkou? ❤️</h1>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">ÁNO</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NIE</button>
+        </div>
+    </div>
+
+    <div id="success" class="success-content">
+        <h1 style="font-size: 2.5rem;">JÉÉÉJ! 🥰❤️</h1>
+        <p style="font-size: 1.8rem; color: #555;">Hurá spolu do IKEI!! </p>
+        <div style="font-size: 4rem; margin-top: 20px;">🌹❤️🌭🧸</div>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const quiz = document.getElementById('quiz');
+    const success = document.getElementById('success');
+    let yesScale = 1;
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+        heart.style.opacity = Math.random();
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 400);
+
+    function moveButton() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+
+        yesScale += 0.15;
+        yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function celebrate() {
+        quiz.style.display = 'none';
+        success.style.display = 'block';
+
+        setInterval(createHeart, 50);
+    }
+</script>
+</body>
+</html>
